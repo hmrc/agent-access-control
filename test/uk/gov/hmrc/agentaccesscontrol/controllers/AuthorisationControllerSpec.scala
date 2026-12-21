@@ -295,6 +295,7 @@ class AuthorisationControllerSpec extends UnitSpec {
       ("mtd-it-auth", MtdItId("1234567890"), Service.MtdIt),
       ("mtd-it-auth-supp", MtdItId("1234567890"), Service.MtdItSupp),
       ("mtd-vat-auth", Vrn("123456789"), Service.Vat),
+      ("mtd-vat-auth-supp", Vrn("123456789"), Service.VatSupp),
       ("trust-auth", Utr("0123456789"), Service.Trust),
       ("trust-auth", Urn("xxtrust12345678"), Service.TrustNT),
       ("cgt-auth", CgtRef("XMCGTP123456789"), Service.CapitalGains),

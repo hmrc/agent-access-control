@@ -29,6 +29,7 @@ import uk.gov.hmrc.agentaccesscontrol.models.Service.Ppt
 import uk.gov.hmrc.agentaccesscontrol.models.Service.Trust
 import uk.gov.hmrc.agentaccesscontrol.models.Service.TrustNT
 import uk.gov.hmrc.agentaccesscontrol.models.Service.Vat
+import uk.gov.hmrc.agentaccesscontrol.models.Service.VatSupp
 
 case class SuspensionDetails(suspensionStatus: Boolean, regimes: Option[Set[String]]) {
 
@@ -74,6 +75,7 @@ object SuspensionDetails:
     MtdIt                -> "ITSA",
     MtdItSupp            -> "ITSA",
     Vat                  -> "VATC",
+    VatSupp              -> "VATC",
     Trust                -> "TRS",
     TrustNT              -> "TRS",
     CapitalGains         -> "CGT",

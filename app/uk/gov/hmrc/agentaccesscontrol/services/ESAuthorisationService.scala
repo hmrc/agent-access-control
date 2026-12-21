@@ -116,7 +116,7 @@ class ESAuthorisationService @Inject() (
   private def getDesRegimeFor(regime: String) = {
     regime match {
       case "HMRC-MTD-IT" | "HMRC-MTD-IT-SUPP"    => "ITSA"
-      case "HMRC-MTD-VAT"                        => "VATC"
+      case "HMRC-MTD-VAT" | "HMRC-MTD-VAT-SUPP"  => "VATC"
       case "HMRC-TERS-ORG" | "HMRC-TERSNT-ORG"   => "TRS"
       case "HMRC-CGT-PD"                         => "CGT"
       case "HMRC-PPT-ORG"                        => "PPT"

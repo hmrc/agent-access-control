@@ -44,7 +44,7 @@ class StandardServicesAuthorisationISpec
   private val NoAssignment   = "NO_ASSIGNMENT"
 
   val standardServicesSupportedOnAsa: List[StandardServiceAuthorisationRequest] =
-    List(Vat, ItsaMain, ItsaSupp, CgtPd, Trust, TrustNT, PPT, Pillar2)
+    List(Vat, VatSupp, ItsaMain, ItsaSupp, CgtPd, Trust, TrustNT, PPT, Pillar2)
 
   List("GET", "POST").foreach { requestMethod =>
     standardServicesSupportedOnAsa.foreach { serviceConfig =>

@@ -81,9 +81,10 @@ class AuthorisationController @Inject() (
           case "afi-auth" =>
             authorisationService.isAuthorisedForAfi(AgentCode(agentCode), Nino(clientId), authDetails)
           // Standard cases
-          case "mtd-it-auth"      => standardAuth(Service.MtdIt, MtdItId(clientId))
-          case "mtd-it-auth-supp" => standardAuth(Service.MtdItSupp, MtdItId(clientId))
-          case "mtd-vat-auth"     => standardAuth(Service.Vat, Vrn(clientId))
+          case "mtd-it-auth"       => standardAuth(Service.MtdIt, MtdItId(clientId))
+          case "mtd-it-auth-supp"  => standardAuth(Service.MtdItSupp, MtdItId(clientId))
+          case "mtd-vat-auth"      => standardAuth(Service.Vat, Vrn(clientId))
+          case "mtd-vat-auth-supp" => standardAuth(Service.VatSupp, Vrn(clientId))
           case "trust-auth" if clientId.matches(utrPattern) =>
             standardAuth(Service.Trust, Utr(clientId))
           case "trust-auth" if clientId.matches(urnPattern) =>
