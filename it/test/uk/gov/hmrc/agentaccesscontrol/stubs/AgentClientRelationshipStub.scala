@@ -39,7 +39,7 @@ trait AgentClientRelationshipStub extends WiremockMethods {
         s"/agent-client-relationships/agent/${arn.value}/service/${config.service}/client/${config.taxIdentifierIdType}/${config.taxIdentifier.value}"
     ).thenReturn(status)
 
-  def stubAgentClientRelationshipAssigned(arn: Arn, config: StandardServiceAuthorisationRequest, providerId: String)(
+  def stubAgentClientRelationshipForUser(arn: Arn, config: StandardServiceAuthorisationRequest, providerId: String)(
       status: Int
   ): StubMapping =
     when(
