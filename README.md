@@ -92,6 +92,16 @@ authorised(
      .withDelegatedAuthRule("mtd-vat-auth")) { /* your protected logic */ }
 ```
 
+##### GET /agent-access-control/mtd-vat-auth-supp/agent/:agentCode/client/:vrn
+
+### Example usage
+```scala
+authorised(
+   Enrolment("HMRC-MTD-VAT-SUPP")
+     .withIdentifier("VRN", "123")
+     .withDelegatedAuthRule("mtd-vat-auth-supp")) { /* your protected logic */ }
+```
+
 ##### GET /agent-access-control/afi-auth/agent/:agentCode/client/:nino
 
 ### Example usage

@@ -116,7 +116,7 @@ class ESAuthorisationService @Inject() (
   private def getDesRegimeFor(regime: String) = {
     regime match {
       case "HMRC-MTD-IT" | "HMRC-MTD-IT-SUPP"    => "ITSA"
-      case "HMRC-MTD-VAT"                        => "VATC"
+      case "HMRC-MTD-VAT" | "HMRC-MTD-VAT-SUPP"  => "VATC"
       case "HMRC-TERS-ORG" | "HMRC-TERSNT-ORG"   => "TRS"
       case "HMRC-CGT-PD"                         => "CGT"
       case "HMRC-PPT-ORG"                        => "PPT"
@@ -170,8 +170,9 @@ class ESAuthorisationService @Inject() (
         case (true, true, Some(userId)) =>
           isAuthorisedBasedOnTaxServiceGroup(arn, userId, service.id, taxIdentifier)
             .flatMap {
-              case true => Future.successful(AccessResponse.Authorised)
+              case true  => Future.successful(AccessResponse.Authorised)
               case false =>
+                // Agent Client Relationships also allows agency members to access clients outside access groups.
                 relationshipsConnector
                   .relationshipExists(arn, Some(userId), taxIdentifier, service)
                   .map {

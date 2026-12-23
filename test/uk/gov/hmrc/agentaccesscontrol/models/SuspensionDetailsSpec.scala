@@ -21,6 +21,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCCGTPD
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDIT
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDITSUPP
+import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDVATSUPP
 
 class SuspensionDetailsSpec extends AnyWordSpec with Matchers {
 
@@ -115,7 +116,10 @@ class SuspensionDetailsSpec extends AnyWordSpec with Matchers {
   "suspendedRegimesForServices" should {
     "return only the suspended regimes" in {
       SuspensionDetails(suspensionStatus = true, Some(Set("ITSA", "VATC")))
-        .suspendedRegimesForServices(Set(HMRCMTDIT, HMRCMTDITSUPP, HMRCCGTPD)) shouldBe Set("ITSA")
+        .suspendedRegimesForServices(Set(HMRCMTDIT, HMRCMTDITSUPP, HMRCMTDVATSUPP, HMRCCGTPD)) shouldBe Set(
+        "ITSA",
+        "VATC"
+      )
     }
 
     "return all of the regimes if ALL are suspended" in {

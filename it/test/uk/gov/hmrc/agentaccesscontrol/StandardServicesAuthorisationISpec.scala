@@ -44,7 +44,7 @@ class StandardServicesAuthorisationISpec
   private val NoAssignment   = "NO_ASSIGNMENT"
 
   val standardServicesSupportedOnAsa: List[StandardServiceAuthorisationRequest] =
-    List(Vat, ItsaMain, ItsaSupp, CgtPd, Trust, TrustNT, PPT, Pillar2)
+    List(Vat, VatSupp, ItsaMain, ItsaSupp, CgtPd, Trust, TrustNT, PPT, Pillar2)
 
   List("GET", "POST").foreach { requestMethod =>
     standardServicesSupportedOnAsa.foreach { serviceConfig =>
@@ -100,13 +100,13 @@ class StandardServicesAuthorisationISpec
 
           }
 
-          "return 200 when the agent has been allocated the client's enrolment and assigned to the user" in {
+          "return 200 when the user-level relationship check succeeds without a tax service group" in {
             stubAuth(OK, successfulAuthResponse(testAgentCode.value, testProviderId, Some(testArn), None))
             stubAgentNotSuspended
             stubAgentPermissionsOptInRecordExists(testArn)(NO_CONTENT)
             stubAgentClientRelationship(testArn, serviceConfig)(OK)
             stubGetAgentPermissionTaxGroupNotFound(testArn, serviceConfig.taxGroup.service)
-            stubAgentClientRelationshipAssigned(testArn, serviceConfig, testProviderId)(OK)
+            stubAgentClientRelationshipForUser(testArn, serviceConfig, testProviderId)(OK)
 
             val result = {
               requestMethod match {
@@ -117,13 +117,13 @@ class StandardServicesAuthorisationISpec
             result.status shouldBe OK
           }
 
-          "return 401 when the agent has been allocated the client's enrolment but it's not assigned to the user" in {
+          "return 401 when the user-level relationship check fails without a tax service group" in {
             stubAuth(OK, successfulAuthResponse(testAgentCode.value, testProviderId, Some(testArn), None))
             stubAgentNotSuspended
             stubAgentPermissionsOptInRecordExists(testArn)(NO_CONTENT)
             stubAgentClientRelationship(testArn, serviceConfig)(OK)
             stubGetAgentPermissionTaxGroupNotFound(testArn, serviceConfig.taxGroup.service)
-            stubAgentClientRelationshipAssigned(testArn, serviceConfig, testProviderId)(NOT_FOUND)
+            stubAgentClientRelationshipForUser(testArn, serviceConfig, testProviderId)(NOT_FOUND)
 
             val result = {
               requestMethod match {

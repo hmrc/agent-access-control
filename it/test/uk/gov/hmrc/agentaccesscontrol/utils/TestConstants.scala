@@ -35,6 +35,7 @@ import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCCGTPD
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDIT
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDITSUPP
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDVAT
+import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCMTDVATSUPP
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCPILLAR2ORG
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCPPTORG
 import uk.gov.hmrc.agentaccesscontrol.models.Service.HMRCTERSNTORG
@@ -114,6 +115,16 @@ object TestConstants {
     val taxIdentifierIdType: String  = "VRN"
     val taxIdentifier: TaxIdentifier = testVrn
     val taxGroup: TaxGroup           = testTaxServiceGroup(testMtdVatEnrolmentKey)
+  }
+
+  case object VatSupp extends StandardServiceAuthorisationRequest {
+    val authRule: String             = "mtd-vat-auth-supp"
+    val uri: String                  = s"/$authRule/agent/${testAgentCode.value}/client/${testVrn.value}"
+    val regime: String               = mtdVatRegime
+    val service: String              = HMRCMTDVATSUPP
+    val taxIdentifierIdType: String  = "VRN"
+    val taxIdentifier: TaxIdentifier = testVrn
+    val taxGroup: TaxGroup           = testTaxServiceGroup(HMRCMTDVATSUPP)
   }
 
   case object ItsaMain extends StandardServiceAuthorisationRequest {
